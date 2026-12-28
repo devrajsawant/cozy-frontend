@@ -27,7 +27,7 @@ export default function Footer() {
             <a href="/shop" className="hover:text-white">
               All products
             </a>
-            <a href="#best-sellers" className="hover:text-white">
+            <a href="/#best-sellers" className="hover:text-white">
               Best sellers
             </a>
             <a href="/shop?sort=newest" className="hover:text-white">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AuthProvider from "@/components/auth-provider";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import "./globals.css";
@@ -23,9 +24,11 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navbar />
-        {children}
-        <Footer />
+        <AuthProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

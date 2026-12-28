@@ -1,9 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useAuth } from "./auth-provider";
 import { useState } from "react";
 import Icon from "./icon";
 
 export default function Navbar() {
+  const { session, signOut } = useAuth();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -27,15 +32,19 @@ export default function Navbar() {
           >
             <a
               href="/"
-              aria-current="page"
-              className="underline decoration-[#514238] underline-offset-8"
+              aria-current={pathname === "/" ? "page" : undefined}
+              className={
+                pathname === "/"
+                  ? "underline decoration-[#514238] underline-offset-8"
+                  : "hover:underline"
+              }
             >
               Home
             </a>
             <a href="/shop" className="hover:text-[#514238]">
               Shop
             </a>
-            <a href="#best-sellers" className="hover:text-[#514238]">
+            <a href="/#best-sellers" className="hover:text-[#514238]">
               Best sellers
             </a>
           </nav>
@@ -54,12 +63,22 @@ export default function Navbar() {
             >
               <Icon name="bag" className="h-5 w-5" />
             </button>
-            <button
-              type="button"
-              className="hidden border border-[#514238] bg-[#514238] px-6 py-2.5 text-xs text-[#F8F5EF] hover:bg-[#6B594C] sm:block"
-            >
-              Log in
-            </button>
+            {session ? (
+              <button
+                type="button"
+                onClick={signOut}
+                className="hidden border border-[#514238] bg-[#514238] px-6 py-2.5 text-xs text-[#F8F5EF] hover:bg-[#6B594C] sm:block"
+              >
+                Log out
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden border border-[#514238] bg-[#514238] px-6 py-2.5 text-xs text-[#F8F5EF] hover:bg-[#6B594C] sm:block"
+              >
+                Log in
+              </Link>
+            )}
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -85,12 +104,29 @@ export default function Navbar() {
           <a href="/shop" onClick={() => setMenuOpen(false)}>
             Shop
           </a>
-          <a href="#best-sellers" onClick={() => setMenuOpen(false)}>
+          <a href="/#best-sellers" onClick={() => setMenuOpen(false)}>
             Best sellers
           </a>
-          <button type="button" className="text-left sm:hidden">
-            Log in
-          </button>
+          {session ? (
+            <button
+              type="button"
+              onClick={() => {
+                signOut();
+                setMenuOpen(false);
+              }}
+              className="text-left sm:hidden"
+            >
+              Log out
+            </button>
+          ) : (
+            <Link
+              href="/login"
+              onClick={() => setMenuOpen(false)}
+              className="sm:hidden"
+            >
+              Log in
+            </Link>
+          )}
         </nav>
       )}
     </header>
