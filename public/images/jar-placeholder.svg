@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 300 400" fill="none">
+  <rect width="300" height="400" fill="#E9E0D5"/>
+  <path d="M0 322H300" stroke="#D9CCBD"/>
+  <ellipse cx="154" cy="306" rx="70" ry="8" fill="#D9CCBD" opacity=".45"/>
+  <rect x="91" y="213" width="118" height="86" rx="5" fill="#D9CCBD" stroke="#B5A18D"/>
+  <rect x="89" y="194" width="122" height="25" rx="2" fill="#C9B8A7" stroke="#B5A18D"/>
+  <path d="M98 230v56" stroke="#F8F5EF" stroke-width="3"/>
+  <text x="150" y="248" text-anchor="middle" fill="#6B594C" font-family="Georgia,serif" font-size="21" letter-spacing="-1">cozy.</text>
+  <text x="150" y="264" text-anchor="middle" fill="#6B594C" font-family="Arial,sans-serif" font-size="5" letter-spacing="1.4">EVERYDAY CARE</text>
+  <text x="150" y="366" text-anchor="middle" fill="#8D7865" font-family="Arial,sans-serif" font-size="6" letter-spacing="2">PRODUCT IMAGE PLACEHOLDER</text>
+</svg>

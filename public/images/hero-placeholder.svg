@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="700" viewBox="0 0 720 700" fill="none">
+  <rect width="720" height="700" fill="#D9CCBD"/>
+  <path d="m720 0-185 0L0 535v165h65L720 45Z" fill="#E9E0D5" opacity=".65"/>
+  <path d="m720 180-520 520h110L720 290Z" fill="#D9CCBD" opacity=".4"/>
+  <path d="M0 561h720" stroke="#D9CCBD"/>
+  <rect x="109" y="493" width="504" height="68" fill="#C9B8A7"/>
+  <rect x="109" y="493" width="504" height="11" fill="#D9CCBD"/>
+  <rect x="178" y="269" width="109" height="225" rx="5" fill="#E9E0D5" stroke="#B5A18D" stroke-width="1.5"/>
+  <rect x="207" y="239" width="51" height="30" fill="#D9CCBD" stroke="#B5A18D"/>
+  <path d="M229 239v-27h80v15h-66v12" fill="#E9E0D5" stroke="#B5A18D"/>
+  <path d="M189 285v191" stroke="#F8F5EF" stroke-width="5"/>
+  <text x="232" y="373" text-anchor="middle" fill="#6B594C" font-family="Georgia,serif" font-size="35">cozy.</text>
+  <text x="232" y="402" text-anchor="middle" fill="#6B594C" font-family="Arial,sans-serif" font-size="8" letter-spacing="2">DAILY CLEANSE</text>
+  <text x="232" y="465" text-anchor="middle" fill="#8D7865" font-family="Arial,sans-serif" font-size="7">150 ml / 5 fl. oz.</text>
+  <rect x="322" y="358" width="91" height="136" rx="6" fill="#B5A18D" stroke="#8D7865"/>
+  <rect x="337" y="330" width="61" height="30" fill="#8D7865" stroke="#8D7865"/>
+  <path d="M352 330v-39a16 16 0 0 1 32 0v39" fill="#514238"/>
+  <path d="M332 371v108" stroke="#D9CCBD" stroke-width="4"/>
+  <text x="367" y="418" text-anchor="middle" fill="#514238" font-family="Georgia,serif" font-size="28">cozy.</text>
+  <text x="367" y="439" text-anchor="middle" fill="#514238" font-family="Arial,sans-serif" font-size="6" letter-spacing="1.5">DAILY GLOW</text>
+  <rect x="432" y="418" width="130" height="76" rx="4" fill="#E9E0D5" stroke="#B5A18D"/>
+  <rect x="429" y="401" width="136" height="24" fill="#C9B8A7" stroke="#B5A18D"/>
+  <text x="497" y="457" text-anchor="middle" fill="#6B594C" font-family="Georgia,serif" font-size="25">cozy.</text>
+  <text x="497" y="478" text-anchor="middle" fill="#6B594C" font-family="Arial,sans-serif" font-size="6" letter-spacing="1.4">CLOUD SOFT</text>
+  <text x="360" y="611" text-anchor="middle" fill="#8D7865" font-family="Arial,sans-serif" font-size="9" letter-spacing="3">COLLECTION IMAGE PLACEHOLDER</text>
+</svg>
