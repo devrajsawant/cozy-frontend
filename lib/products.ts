@@ -14,6 +14,7 @@ export type Product = {
   description: string | null;
   status: string;
   isFeatured: boolean;
+  createdAt: string;
   category: {
     id: string;
     name: string;

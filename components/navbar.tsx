@@ -41,7 +41,15 @@ export default function Navbar() {
             >
               Home
             </a>
-            <a href="/shop" className="hover:text-[#514238]">
+            <a
+              href="/shop"
+              aria-current={pathname === "/shop" ? "page" : undefined}
+              className={
+                pathname === "/shop"
+                  ? "underline decoration-[#514238] underline-offset-8"
+                  : "hover:underline"
+              }
+            >
               Shop
             </a>
             <a href="/#best-sellers" className="hover:text-[#514238]">
