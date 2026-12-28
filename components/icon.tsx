@@ -10,6 +10,8 @@ const paths = {
   bottle: "M9 3h6M12 3v4M9 7h6v3l3 3v8H6v-8l3-3V7ZM6 15h12",
   serum: "M10 2h4v5h-4zM9 7h6v4l3 3v7H6v-7l3-3V7ZM9 16h6",
   jar: "M5 8h14v4H5zM4 12h16v9H4zM8 16h8",
+  bath: "M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3ZM5 12V5a2 2 0 0 1 4 0v1M4 21l2-2m12 0 2 2",
+  candle: "M7 10h10v11H7zM12 10V8m0-6c-4 4-2 6 0 6s4-2 0-6Z",
   sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
   mask: "M5 4Q12 0 19 4v9q-1 6-7 9-6-3-7-9V4ZM8 9h2m4 0h2M10 16h4M12 11v2",
   gift: "M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C3 9 5 0 9 3l3 5ZM12 8c9 1 7-8 3-5l-3 5Z",

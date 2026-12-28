@@ -1,83 +1,80 @@
-export type Product = {
-  slug: string;
-  name: string;
-  description: string;
+export type ProductVariant = {
+  id: string;
+  title: string;
   price: number;
-  image: string;
-  category: string;
-  label?: string;
+  compareAtPrice: number | null;
+  quantity: number;
+  isActive: boolean;
 };
 
-export const products: Product[] = [
-  {
-    slug: "gentle-cream-cleanser",
-    name: "Gentle Cream Cleanser",
-    description: "A fresh start for your skin.",
-    price: 24,
-    image: "/images/bottle-placeholder.svg",
-    category: "Cleansers",
-    label: "EVERYDAY FAVORITE",
-  },
-  {
-    slug: "daily-glow-serum",
-    name: "Daily Glow Serum",
-    description: "A little drop of radiance.",
-    price: 38,
-    image: "/images/serum-placeholder.svg",
-    category: "Serums",
-  },
-  {
-    slug: "cloud-soft-moisturizer",
-    name: "Cloud Soft Moisturizer",
-    description: "Comfort in a cream.",
-    price: 32,
-    image: "/images/jar-placeholder.svg",
-    category: "Moisturizers",
-    label: "MUCH LOVED",
-  },
-  {
-    slug: "everyday-sun-cream",
-    name: "Everyday Sun Cream",
-    description: "Your morning ritual, complete.",
-    price: 28,
-    image: "/images/tube-placeholder.svg",
-    category: "Sun care",
-  },
-  {
-    slug: "balancing-milk-toner",
-    name: "Balancing Milk Toner",
-    description: "A moment of balance.",
-    price: 26,
-    image: "/images/bottle-placeholder.svg",
-    category: "Cleansers",
-  },
-  {
-    slug: "overnight-reset-serum",
-    name: "Overnight Reset Serum",
-    description: "For your evening wind-down.",
-    price: 42,
-    image: "/images/serum-placeholder.svg",
-    category: "Serums",
-    label: "NEW TO COZY",
-  },
-  {
-    slug: "slow-sunday-mask",
-    name: "Slow Sunday Mask",
-    description: "Make a little time for you.",
-    price: 30,
-    image: "/images/jar-placeholder.svg",
-    category: "Masks",
-  },
-  {
-    slug: "soft-touch-hand-cream",
-    name: "Soft Touch Hand Cream",
-    description: "Care to take everywhere.",
-    price: 18,
-    image: "/images/tube-placeholder.svg",
-    category: "Body care",
-  },
-];
+export type Product = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  status: string;
+  isFeatured: boolean;
+  category: {
+    id: string;
+    name: string;
+    slug: string;
+  };
+  variants: ProductVariant[];
+  // The API sample contains empty arrays; keep placeholders until the image schema is supplied.
+  images: unknown[];
+};
+
+export type ProductsResponse = {
+  success: boolean;
+  message: string;
+  data: Product[];
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+};
+
+export type ProductListProps = {
+  products: Product[];
+  loading: boolean;
+  error: boolean;
+};
+
+export function getProductPrice(product: Product) {
+  const prices = product.variants
+    .filter((variant) => variant.isActive)
+    .map((variant) => variant.price);
+
+  if (prices.length === 0) return null;
+
+  const price = Math.min(...prices);
+  return { price, hasPriceRange: prices.some((value) => value !== price) };
+}
+
+export function getFeaturedProducts(products: Product[]) {
+  return [
+    ...products.filter((product) => product.isFeatured),
+    ...products.filter((product) => !product.isFeatured),
+  ].slice(0, 8);
+}
+
+export function getProductPlaceholder(product: Product) {
+  switch (product.category.slug) {
+    case "perfumes":
+      return "/images/serum-placeholder.svg";
+    case "skin-care":
+    case "scented-candles":
+      return "/images/jar-placeholder.svg";
+    default:
+      return "/images/bottle-placeholder.svg";
+  }
+}
 
 export function formatPrice(price: number) {
-  return `$${price.toFixed(2)}`;
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+  }).format(price);
 }

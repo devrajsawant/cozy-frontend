@@ -10,7 +10,7 @@ export default function Navbar() {
     <header className="bg-[#F8F5EF]">
       <div className="flex min-h-9 items-center justify-center gap-2 bg-[#514238] text-[#F8F5EF] px-4 py-2 text-center text-[11px] tracking-[0.13em] sm:text-xs">
         <Icon name="truck" className="h-4 w-4 shrink-0" />
-        FREE SHIPPING ON ORDERS $75+
+        FREE SHIPPING ON ORDERS ₹75+
       </div>
       <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-12">
         <a

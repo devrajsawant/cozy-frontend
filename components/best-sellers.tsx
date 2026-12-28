@@ -1,11 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { products } from "@/lib/products";
+import { getFeaturedProducts, type ProductListProps } from "@/lib/products";
 import Icon from "./icon";
 import ProductCard from "./product-card";
 
-export default function BestSellers() {
+export default function BestSellers({
+  products,
+  loading,
+  error,
+}: ProductListProps) {
   const carousel = useRef<HTMLDivElement>(null);
 
   function scroll(direction: number) {
@@ -23,6 +27,7 @@ export default function BestSellers() {
   return (
     <section
       id="best-sellers"
+      aria-busy={loading}
       className="mx-auto max-w-7xl scroll-mt-6 px-6 py-14 lg:px-12 lg:py-20"
     >
       <div className="mb-8 flex items-end justify-between gap-4">
@@ -45,7 +50,8 @@ export default function BestSellers() {
             type="button"
             aria-label="Previous products"
             onClick={() => scroll(-1)}
-            className="border border-[#B5A18D] p-2.5 hover:bg-[#D9CCBD]"
+            disabled={loading || error || products.length === 0}
+            className="border border-[#B5A18D] p-2.5 hover:bg-[#D9CCBD] disabled:opacity-40"
           >
             <Icon name="chevron" className="h-4 w-4 rotate-180" />
           </button>
@@ -53,24 +59,39 @@ export default function BestSellers() {
             type="button"
             aria-label="Next products"
             onClick={() => scroll(1)}
-            className="border border-[#B5A18D] p-2.5 hover:bg-[#D9CCBD]"
+            disabled={loading || error || products.length === 0}
+            className="border border-[#B5A18D] p-2.5 hover:bg-[#D9CCBD] disabled:opacity-40"
           >
             <Icon name="chevron" className="h-4 w-4" />
           </button>
         </div>
       </div>
-      <div
-        ref={carousel}
-        aria-label="Best sellers carousel"
-        tabIndex={0}
-        className="grid snap-x snap-mandatory auto-cols-[76%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain pb-4 sm:auto-cols-[calc((100%_-_40px)/3)] lg:auto-cols-[calc((100%_-_72px)/4)] lg:gap-6"
-      >
-        {products.slice(0, 8).map((product) => (
-          <div key={product.slug} className="snap-start">
-            <ProductCard product={product} />
-          </div>
-        ))}
-      </div>
+      {loading ? (
+        <p role="status" className="py-12 text-sm text-[#6B594C]">
+          Loading products…
+        </p>
+      ) : error ? (
+        <p role="alert" className="py-12 text-sm text-[#6B594C]">
+          We couldn’t load products. Please refresh to try again.
+        </p>
+      ) : products.length === 0 ? (
+        <p className="py-12 text-sm text-[#6B594C]">
+          No products available yet.
+        </p>
+      ) : (
+        <div
+          ref={carousel}
+          aria-label="Best sellers carousel"
+          tabIndex={0}
+          className="grid snap-x snap-mandatory auto-cols-[76%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain pb-4 sm:auto-cols-[calc((100%_-_40px)/3)] lg:auto-cols-[calc((100%_-_72px)/4)] lg:gap-6"
+        >
+          {getFeaturedProducts(products).map((product) => (
+            <div key={product.id} className="snap-start">
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

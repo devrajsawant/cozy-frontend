@@ -55,7 +55,7 @@ export default function Footer() {
             <div>
               <p className="text-xs tracking-wider">A LITTLE SOMETHING EXTRA</p>
               <p className="mt-1.5 text-xs text-[#E9E0D5]">
-                Free shipping on orders $75+
+                Free shipping on orders ₹75+
               </p>
             </div>
           </div>

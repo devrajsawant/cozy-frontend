@@ -1,10 +1,15 @@
-import { products } from "@/lib/products";
+import type { ProductListProps } from "@/lib/products";
 import ProductCard from "./product-card";
 
-export default function ProductGrid() {
+export default function ProductGrid({
+  products,
+  loading,
+  error,
+}: ProductListProps) {
   return (
     <section
       id="collection"
+      aria-busy={loading}
       className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-20"
     >
       <div className="mb-9 flex items-end justify-between gap-4">
@@ -23,11 +28,25 @@ export default function ProductGrid() {
           Explore all products
         </a>
       </div>
-      <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12">
-        {products.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
-      </div>
+      {loading ? (
+        <p role="status" className="py-12 text-sm text-[#6B594C]">
+          Loading products…
+        </p>
+      ) : error ? (
+        <p role="alert" className="py-12 text-sm text-[#6B594C]">
+          We couldn’t load products. Please refresh to try again.
+        </p>
+      ) : products.length === 0 ? (
+        <p className="py-12 text-sm text-[#6B594C]">
+          No products available yet.
+        </p>
+      ) : (
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12">
+          {products.slice(0, 8).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
       <div className="mt-12 text-center">
         <a
           href="/shop"
