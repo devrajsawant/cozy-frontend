@@ -7,7 +7,7 @@ import { useState } from "react";
 import Icon from "./icon";
 
 export default function Navbar() {
-  const { session, signOut } = useAuth();
+  const { session, initialized } = useAuth();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -71,20 +71,12 @@ export default function Navbar() {
             >
               <Icon name="bag" className="h-5 w-5" />
             </button>
-            {session ? (
-              <button
-                type="button"
-                onClick={signOut}
-                className="hidden border border-[#514238] bg-[#514238] px-6 py-2.5 text-xs text-[#F8F5EF] hover:bg-[#6B594C] sm:block"
-              >
-                Log out
-              </button>
-            ) : (
+            {initialized && (
               <Link
                 href="/login"
                 className="hidden border border-[#514238] bg-[#514238] px-6 py-2.5 text-xs text-[#F8F5EF] hover:bg-[#6B594C] sm:block"
               >
-                Log in
+                {session ? "My account" : "Log in"}
               </Link>
             )}
             <button
@@ -115,24 +107,13 @@ export default function Navbar() {
           <a href="/#best-sellers" onClick={() => setMenuOpen(false)}>
             Best sellers
           </a>
-          {session ? (
-            <button
-              type="button"
-              onClick={() => {
-                signOut();
-                setMenuOpen(false);
-              }}
-              className="text-left sm:hidden"
-            >
-              Log out
-            </button>
-          ) : (
+          {initialized && (
             <Link
               href="/login"
               onClick={() => setMenuOpen(false)}
               className="sm:hidden"
             >
-              Log in
+              {session ? "My account" : "Log in"}
             </Link>
           )}
         </nav>

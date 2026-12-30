@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { apiFetch } from "@/lib/auth";
 import type { Product, ProductsResponse } from "@/lib/products";
 
 export default function useProducts() {
@@ -13,12 +14,9 @@ export default function useProducts() {
 
     async function fetchProducts() {
       try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-        if (!baseUrl) throw new Error("API base URL is missing");
-
-        const response = await fetch(
-          `${baseUrl.replace(/\/$/, "")}/public/products/v1`,
-          { signal: controller.signal },
+        const response = await apiFetch(
+          "public/products/v1",
+          { signal: controller.signal, authenticated: false },
         );
         if (!response.ok) throw new Error("Failed to fetch products");
 

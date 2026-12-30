@@ -15,7 +15,7 @@ const buttonClass =
   "w-full bg-[#514238] px-6 py-3.5 text-xs tracking-[0.14em] text-[#F8F5EF] hover:bg-[#6B594C] disabled:cursor-wait disabled:opacity-60";
 
 export default function AuthPanel() {
-  const { session, signIn } = useAuth();
+  const { session, initialized, signIn } = useAuth();
   const [mode, setMode] = useState<Mode>("login");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -95,6 +95,10 @@ export default function AuthPanel() {
         request.current = null;
       }
     }
+  }
+
+  if (!initialized) {
+    return <p role="status" className="py-16 text-center">Restoring your session…</p>;
   }
 
   if (session) {

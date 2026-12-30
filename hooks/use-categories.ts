@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { apiFetch } from "@/lib/auth";
 import type { Category, CategoriesResponse } from "@/lib/categories";
 
 export default function useCategories() {
@@ -13,12 +14,9 @@ export default function useCategories() {
 
     async function fetchCategories() {
       try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-        if (!baseUrl) throw new Error("API base URL is missing");
-
-        const response = await fetch(
-          `${baseUrl.replace(/\/$/, "")}/public/categories/v1`,
-          { signal: controller.signal },
+        const response = await apiFetch(
+          "public/categories/v1",
+          { signal: controller.signal, authenticated: false },
         );
         if (!response.ok) throw new Error("Failed to fetch categories");
 
