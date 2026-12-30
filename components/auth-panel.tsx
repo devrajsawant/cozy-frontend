@@ -15,7 +15,7 @@ const buttonClass =
   "w-full bg-[#514238] px-6 py-3.5 text-xs tracking-[0.14em] text-[#F8F5EF] hover:bg-[#6B594C] disabled:cursor-wait disabled:opacity-60";
 
 export default function AuthPanel() {
-  const { session, initialized, signIn } = useAuth();
+  const { session, initialized, signIn, signOut } = useAuth();
   const [mode, setMode] = useState<Mode>("login");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -125,6 +125,21 @@ export default function AuthPanel() {
         >
           CONTINUE EXPLORING
         </Link>
+        <button
+          type="button"
+          disabled={pending}
+          onClick={async () => {
+            setPending(true);
+            try {
+              await signOut();
+            } finally {
+              setPending(false);
+            }
+          }}
+          className="mx-auto mt-5 block text-sm underline underline-offset-4 disabled:cursor-wait disabled:opacity-60"
+        >
+          {pending ? "Logging out…" : "Log out"}
+        </button>
       </section>
     );
   }

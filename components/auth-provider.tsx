@@ -6,6 +6,7 @@ import {
   getServerAuthSnapshot,
   initializeAuthentication,
   signIn,
+  signOut,
   subscribeAuth,
   type CustomerSession,
 } from "@/lib/auth";
@@ -14,6 +15,7 @@ const AuthContext = createContext<{
   session: CustomerSession | null;
   initialized: boolean;
   signIn: (session: CustomerSession) => void;
+  signOut: () => Promise<void>;
 } | null>(null);
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -25,7 +27,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   }, []);
 
   return (
-    <AuthContext.Provider value={{ ...state, signIn }}>
+    <AuthContext.Provider value={{ ...state, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );

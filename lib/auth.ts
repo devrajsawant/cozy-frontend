@@ -57,6 +57,16 @@ function clearAuthentication(redirect: boolean) {
   }
 }
 
+export async function signOut(): Promise<void> {
+  try {
+    await send(`${authBase}/logout`, { method: "POST" }, accessToken);
+  } catch {
+    return;
+  } finally {
+    clearAuthentication(true);
+  }
+}
+
 function apiUrl(path: string) {
   const configured = process.env.NEXT_PUBLIC_API_BASE_URL;
   if (!configured) throw new Error("The service is unavailable. Please try again later.");

@@ -45,6 +45,7 @@ The existing `NEXT_PUBLIC_API_BASE_URL` is the API root. The frontend appends:
 | Register (existing path) | POST | `auth/v1/customer/register` | Existing `{ success: true, ... }` response |
 | Refresh | POST | `auth/v1/refresh` | `{ success: true, data: { accessToken } }` |
 | Current customer | GET | `auth/v1/me` | `{ success: true, data: { user } }` |
+| Logout | POST | `auth/v1/logout` | No response body required |
 
 **Contract confirmation required:** the login payload and refresh suffix were supplied, but no refresh/profile response examples or existing `/me` implementation were available. The refresh envelope, profile path/method, and `data.user` mapping above are explicit integration assumptions. Confirm them against the backend; adjust `authBase`, `readAccessToken`, or the profile mapping in `lib/auth.ts` if needed. Unexpected payloads fail validation rather than restoring an invalid session. Customer fields match the supplied login example (`id`, `first_name`, `last_name`, `email`, `role`, `status`, `email_verified`).
 
@@ -56,7 +57,7 @@ Use `apiFetch` from `@/lib/auth` for protected browser requests. It waits for in
 
 Wrap private page content in `components/require-auth.tsx`; it waits for initialization before redirecting and does not mount private content until authenticated. The current app only has public home, shop, and login routes, so none were made private. Backend endpoints must still enforce authorization.
 
-Logout, session listing, and revocation are not implemented. The previous local-only logout control is now an account link to the existing signed-in view on `/login`; clearing memory alone would not end the cookie-backed session.
+The signed-in account view on `/login` provides a logout button through `AuthProvider.signOut`. Logout uses the shared transport to POST `auth/v1/logout` with cookies and the current access token, bypassing 401 recovery. Whether the request succeeds or fails, it clears the in-memory access token and customer and redirects to `/login` (or shows the login form if already there). The backend must expire the refresh-token cookie; a failed request cannot guarantee the server session has ended. Session listing and revocation are not implemented.
 
 ### Backend deployment requirements
 
