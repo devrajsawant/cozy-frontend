@@ -8,7 +8,7 @@ import { type Product } from "@/lib/products";
 import { useAuth } from "./auth-provider";
 import Icon from "./icon";
 
-export default function AddToCartButton({ product }: { product: Product }) {
+export default function AddToCartButton({ product, expanded = false }: { product: Product; expanded?: boolean }) {
   const { session, initialized } = useAuth();
   const router = useRouter();
   const request = useRef<AbortController | null>(null);
@@ -35,8 +35,9 @@ export default function AddToCartButton({ product }: { product: Product }) {
     }
   }
 
-  return <div className="relative shrink-0">
-    <button type="button" aria-label={unavailable ? `${product.name} is out of stock` : `Add ${product.name} to cart`} aria-busy={pending} disabled={!initialized || unavailable || pending} onClick={() => void add()} className="flex h-11 w-11 items-center justify-center text-[#44354B] hover:opacity-60 disabled:cursor-default disabled:opacity-40">
+  return <div className={expanded ? "min-w-0 flex-1" : "relative shrink-0"}>
+    <button type="button" aria-label={unavailable ? `${product.name} is out of stock` : `Add ${product.name} to cart`} aria-busy={pending} disabled={!initialized || unavailable || pending} onClick={() => void add()} className={expanded ? "flex min-h-14 w-full items-center justify-center gap-3 bg-[#44354B] px-5 py-4 text-sm text-[#FCFAFC] transition-colors hover:bg-[#6E6175] disabled:cursor-default disabled:opacity-40" : "flex h-11 w-11 items-center justify-center text-[#44354B] hover:opacity-60 disabled:cursor-default disabled:opacity-40"}>
+      {expanded && (pending ? "Adding…" : unavailable ? "Out of stock" : "Add to cart")}
       <Icon name="plus" className={`h-6 w-6 ${pending ? "animate-pulse motion-reduce:animate-none" : ""}`} />
     </button>
   </div>;

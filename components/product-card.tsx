@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
 import { useWishlist } from "./wishlist-provider";
@@ -24,8 +25,8 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group min-w-0">
       <div className="relative aspect-[3/4] bg-[#EEEAF2]">
-        <a
-          href={`/products/${product.slug}`}
+        <Link
+          href={`/products/${encodeURIComponent(product.id)}`}
           aria-label={`View ${product.name}`}
           className="relative block h-full overflow-hidden"
         >
@@ -36,7 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
             sizes="(max-width: 640px) 75vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none"
           />
-        </a>
+        </Link>
         <button
           type="button"
           aria-label={saved ? `${product.name} is in your wishlist` : pending ? `Saving ${product.name} to wishlist` : `Add ${product.name} to wishlist`}
@@ -54,13 +55,13 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex items-end justify-between gap-3 pt-3">
         <div className="min-w-0 flex-1">
-          <a
-            href={`/products/${product.slug}`}
+          <Link
+            href={`/products/${encodeURIComponent(product.id)}`}
             title={product.name}
             className="product-name block truncate text-base leading-snug text-[#44354B] hover:text-[#88758E]"
           >
             {product.name}
-          </a>
+          </Link>
           <p className="mt-1 font-mono text-sm leading-5 text-[#6E6175]">
             {pricing
               ? `${pricing.hasPriceRange ? "From " : ""}${formatPrice(pricing.price)}`

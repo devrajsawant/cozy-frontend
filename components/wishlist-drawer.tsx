@@ -11,7 +11,7 @@ import { useAuth } from "./auth-provider";
 import { useWishlist } from "./wishlist-provider";
 import Icon from "./icon";
 
-function WishlistRow({ item, product, loading }: { item: WishlistItem; product?: Product; loading: boolean }) {
+function WishlistRow({ item, product, loading, onNavigate }: { item: WishlistItem; product?: Product; loading: boolean; onNavigate: () => void }) {
   const wishlist = useWishlist();
   const [pending, setPending] = useState(false);
   const request = useRef<AbortController | null>(null);
@@ -41,11 +41,11 @@ function WishlistRow({ item, product, loading }: { item: WishlistItem; product?:
   }
 
   return <li className="relative flex gap-4 py-6 sm:gap-5">
-    <div className="relative h-32 w-24 shrink-0 overflow-hidden bg-[#DED9E9] sm:h-36 sm:w-28">
+    <Link href={`/products/${encodeURIComponent(item.productId)}`} onClick={onNavigate} aria-label={`View ${name}`} className="relative h-32 w-24 shrink-0 overflow-hidden bg-[#DED9E9] sm:h-36 sm:w-28">
       <Image src={source} alt={image?.altText || name} fill unoptimized sizes="112px" className="object-cover" />
-    </div>
+    </Link>
     <div className="min-w-0 flex-1 pr-8">
-      <h3 className="font-serif text-lg leading-snug text-[#44354B]">{name}</h3>
+      <h3 className="font-serif text-lg leading-snug text-[#44354B]"><Link href={`/products/${encodeURIComponent(item.productId)}`} onClick={onNavigate}>{name}</Link></h3>
       <p className="mt-1 font-mono text-sm text-[#6E6175]">{loading ? "Loading price…" : variant ? formatPrice(variant.price) : pricing ? `${pricing.hasPriceRange ? "From " : ""}${formatPrice(pricing.price)}` : "Price unavailable"}</p>
       <button type="button" onClick={() => void addToCart()} disabled={loading || unavailable || !variant || pending || removing} className="mt-3 border-b border-[#88758E] pb-1 text-sm text-[#44354B] hover:text-[#88758E] disabled:cursor-default disabled:opacity-50">{pending ? "Adding…" : "Add to cart"}</button>
       {!loading && unavailable && <p className="mt-2 text-xs leading-5 text-[#6E6175]">{item.message || "This product is currently unavailable."}</p>}
@@ -115,7 +115,7 @@ export default function WishlistDrawer({ open, onClose }: { open: boolean; onClo
             {wishlist.loadError && <p role="alert" className="pt-5 text-sm">{wishlist.loadError} <button type="button" onClick={() => void wishlist.reload?.()} className="underline">Try again</button></p>}
             {productError && <p role="alert" className="pt-5 text-sm">{productError} <button type="button" onClick={() => setAttempt(value => value + 1)} className="underline">Try again</button></p>}
             {!wishlist.loading && !wishlist.loadError && !wishlist.items.length && <div className="py-14 text-center"><Icon name="heart" className="mx-auto mb-5 h-10 w-10" /><p className="font-serif text-2xl">A little room for favorites.</p><p className="mt-3 text-sm">Tap a heart on anything you love.</p><Link href="/shop" onClick={onClose} className="mt-6 inline-block border-b border-[#88758E] pb-1 text-sm">Explore the collection</Link></div>}
-            <ul className="divide-y divide-[#D0CADF]">{wishlist.items.map(item => <WishlistRow key={item.id} item={item} product={products.find(product => product.id === item.productId)} loading={loadingProducts} />)}</ul>
+            <ul className="divide-y divide-[#D0CADF]">{wishlist.items.map(item => <WishlistRow key={item.id} item={item} product={products.find(product => product.id === item.productId)} loading={loadingProducts} onNavigate={onClose} />)}</ul>
           </>}
       </div>
     </div>

@@ -118,9 +118,10 @@ function CartRow({ item, product, disabled, catalogLoading, onQuantity, onVarian
   const images = product?.images as { url?: string; isPrimary?: boolean; variantId?: string | null }[] | undefined;
   const image = images?.find(image => image.variantId === variant?.id && image.url) || images?.find(image => image.isPrimary && image.url) || images?.find(image => image.url);
   const stock = variant?.quantity ?? 0;
+  const productId = product?.id || variant?.productId || variant?.product?.id;
   return <tr className="cart-row">
-    <td className="cart-image-cell"><div className="relative aspect-[3/4] w-20 overflow-hidden sm:w-24"><Image src={image?.url || (product ? getProductPlaceholder(product) : "/images/bottle-placeholder.svg")} alt={name} fill unoptimized sizes="96px" className="object-cover" /></div></td>
-    <td className="cart-detail-cell"><h2 className="font-serif text-lg leading-snug text-[#44354B]">{name}</h2>
+    <td className="cart-image-cell"><div className="relative aspect-[3/4] w-20 overflow-hidden sm:w-24"><Image src={image?.url || (product ? getProductPlaceholder(product) : "/images/bottle-placeholder.svg")} alt={name} fill unoptimized sizes="96px" className="object-cover" />{productId && <Link href={`/products/${encodeURIComponent(productId)}`} aria-label={`View ${name}`} className="absolute inset-0" />}</div></td>
+    <td className="cart-detail-cell"><h2 className="font-serif text-lg leading-snug text-[#44354B]">{productId ? <Link href={`/products/${encodeURIComponent(productId)}`}>{name}</Link> : name}</h2>
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <label className="min-w-0 text-xs">Variant<div className="relative mt-1"><select aria-label={`Variant for ${name}`} value={variant?.id || ""} disabled={disabled || catalogLoading || !variants.length} onChange={event => onVariant(event.target.value)} className="max-w-full appearance-none border border-[#CFC4D2] bg-transparent py-2.5 pr-8 pl-3 text-sm disabled:opacity-60">
           {currentMissing && <option value={variant?.id || ""}>{variant?.title || "Unavailable"}</option>}
