@@ -27,7 +27,7 @@ async function readResponse(response: Response) {
 }
 
 // One store per signed-in customer, shared by every copy of a product card.
-export function createWishlistStore() {
+export function createWishlistStore(notify: (type: "success" | "error", message: string) => void = () => {}) {
   let state: WishlistState = { items: [], productIds: new Set(), pendingIds: new Set(), errors: {}, loading: true, loadError: "" };
   let revision = 0;
   const changes = new Map<string, { revision: number; saved: boolean }>();
@@ -96,9 +96,14 @@ export function createWishlistStore() {
           ? result.data.items.find((item: WishlistItem) => item.productId === productId)
           : undefined;
         publish({ productIds: new Set([...state.productIds, productId]), items: item ? [item, ...state.items.filter(existing => existing.productId !== productId)] : state.items });
+        notify("success", "Added to your wishlist.");
       }
     } catch (error) {
-      if (!controller.signal.aborted) publish({ errors: { ...state.errors, [productId]: error instanceof Error ? error.message : "Couldn’t save this product. Please try again." } });
+      if (!controller.signal.aborted) {
+        const message = error instanceof Error ? error.message : "Couldn’t save this product. Please try again.";
+        publish({ errors: { ...state.errors, [productId]: message } });
+        notify("error", message);
+      }
     } finally {
       requests.delete(controller);
       if (!controller.signal.aborted) {
@@ -124,9 +129,14 @@ export function createWishlistStore() {
         const productIds = new Set(state.productIds);
         productIds.delete(productId);
         publish({ productIds, items: state.items.filter(existing => existing.productId !== productId) });
+        notify("success", "Removed from your wishlist.");
       }
     } catch (error) {
-      if (!controller.signal.aborted) publish({ errors: { ...state.errors, [productId]: error instanceof Error ? error.message : "Couldn’t remove this product. Please try again." } });
+      if (!controller.signal.aborted) {
+        const message = error instanceof Error ? error.message : "Couldn’t remove this product. Please try again.";
+        publish({ errors: { ...state.errors, [productId]: message } });
+        notify("error", message);
+      }
     } finally {
       requests.delete(controller);
       if (!controller.signal.aborted) {

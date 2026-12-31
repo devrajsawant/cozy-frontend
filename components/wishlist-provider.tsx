@@ -1,5 +1,6 @@
 "use client";
 
+import toast from "react-hot-toast";
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { createWishlistStore, type WishlistItem } from "@/lib/wishlist";
 import { useAuth } from "./auth-provider";
@@ -8,20 +9,20 @@ type WishlistStore = ReturnType<typeof createWishlistStore>;
 const WishlistContext = createContext<WishlistStore | null>(null);
 
 function CustomerWishlist({ children }: { children: React.ReactNode }) {
-  const [store] = useState(createWishlistStore);
+  const [store] = useState(() => createWishlistStore((type, message) => { toast[type](message); }));
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
   useEffect(() => {
     void store.load();
     return () => store.cancel();
   }, [store]);
 
-  return <WishlistContext.Provider value={store}>
-    {children}
-    {state.loadError && <div role="alert" className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-4 border border-[#D0CADF] bg-[#EEEAF2] p-4 text-sm text-[#44354B] shadow-lg">
-      <p>{state.loadError}</p>
-      <button type="button" onClick={() => void store.load()} className="shrink-0 underline underline-offset-4">Try again</button>
-    </div>}
-  </WishlistContext.Provider>;
+  useEffect(() => {
+    if (state.loadError) toast.error(state.loadError, { id: "wishlist-load-error" });
+    else toast.dismiss("wishlist-load-error");
+    return () => toast.dismiss("wishlist-load-error");
+  }, [state.loadError]);
+
+  return <WishlistContext.Provider value={store}>{children}</WishlistContext.Provider>;
 }
 
 export default function WishlistProvider({ children }: { children: React.ReactNode }) {

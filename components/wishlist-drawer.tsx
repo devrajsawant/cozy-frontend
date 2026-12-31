@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import toast from "react-hot-toast";
 import { useEffect, useRef, useState } from "react";
-import { addWishlistProductToCart, fetchWishlistProducts } from "@/lib/cart";
+import { addProductToCart, fetchWishlistProducts } from "@/lib/cart";
 import { formatPrice, getProductPlaceholder, getProductPrice, type Product } from "@/lib/products";
 import type { WishlistItem } from "@/lib/wishlist";
 import { useAuth } from "./auth-provider";
@@ -12,17 +13,13 @@ import Icon from "./icon";
 
 function WishlistRow({ item, product, loading }: { item: WishlistItem; product?: Product; loading: boolean }) {
   const wishlist = useWishlist();
-  const [selected, setSelected] = useState("");
   const [pending, setPending] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [cartError, setCartError] = useState("");
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort(), []);
   const name = item.product?.name || product?.name || "Unavailable product";
-  const variants = product?.variants.filter(variant => variant.isActive && variant.quantity > 0) ?? [];
-  const variant = variants.length === 1 ? variants[0] : variants.find(variant => variant.id === selected);
+  const variant = product?.variants[0];
   const pricing = product ? getProductPrice(product) : null;
-  const unavailable = item.availability !== "available" || !product || !variants.length;
+  const unavailable = item.availability !== "available" || !product || !variant?.isActive || variant.quantity < 1;
   const removing = wishlist.pendingIds.has(item.productId);
   const images = product?.images as { url?: string; isPrimary?: boolean; altText?: string }[] | undefined;
   const image = images?.find(image => image.isPrimary && image.url) ?? images?.find(image => image.url);
@@ -32,12 +29,12 @@ function WishlistRow({ item, product, loading }: { item: WishlistItem; product?:
     if (!variant || unavailable || request.current) return;
     const controller = new AbortController();
     request.current = controller;
-    setPending(true); setNotice(""); setCartError("");
+    setPending(true);
     try {
-      await addWishlistProductToCart(variant.id, controller.signal);
-      if (!controller.signal.aborted) setNotice("Added to your bag.");
+      await addProductToCart(variant.id, 1, controller.signal);
+      if (!controller.signal.aborted) toast.success("Added to your cart.");
     } catch (error) {
-      if (!controller.signal.aborted) setCartError(error instanceof Error ? error.message : "Couldn’t add this product. Please try again.");
+      if (!controller.signal.aborted) toast.error(error instanceof Error ? error.message : "Couldn’t add this product. Please try again.");
     } finally {
       if (!controller.signal.aborted) { request.current = null; setPending(false); }
     }
@@ -50,16 +47,8 @@ function WishlistRow({ item, product, loading }: { item: WishlistItem; product?:
     <div className="min-w-0 flex-1 pr-8">
       <h3 className="font-serif text-lg leading-snug text-[#44354B]">{name}</h3>
       <p className="mt-1 font-mono text-sm text-[#6E6175]">{loading ? "Loading price…" : variant ? formatPrice(variant.price) : pricing ? `${pricing.hasPriceRange ? "From " : ""}${formatPrice(pricing.price)}` : "Price unavailable"}</p>
-      {!unavailable && variants.length > 1 && <label className="mt-3 block text-xs text-[#6E6175]">Choose an option
-        <select value={selected} onChange={event => { setSelected(event.target.value); setNotice(""); }} disabled={pending} className="mt-1 w-full border border-[#CFC4D2] bg-transparent p-2 text-sm">
-          <option value="">Select an option</option>
-          {variants.map(variant => <option key={variant.id} value={variant.id}>{variant.title} — {formatPrice(variant.price)}</option>)}
-        </select>
-      </label>}
       <button type="button" onClick={() => void addToCart()} disabled={loading || unavailable || !variant || pending || removing} className="mt-3 border-b border-[#88758E] pb-1 text-sm text-[#44354B] hover:text-[#88758E] disabled:cursor-default disabled:opacity-50">{pending ? "Adding…" : "Add to cart"}</button>
       {!loading && unavailable && <p className="mt-2 text-xs leading-5 text-[#6E6175]">{item.message || "This product is currently unavailable."}</p>}
-      {notice && <p role="status" className="mt-2 text-xs">{notice}</p>}
-      {(cartError || wishlist.errors[item.productId]) && <p role="alert" className="mt-2 text-xs leading-5 text-[#8B382E]">{cartError || wishlist.errors[item.productId]}</p>}
     </div>
     <button type="button" aria-label={`Remove ${name} from wishlist`} disabled={removing || pending} onClick={() => void wishlist.remove?.(item)} className="absolute top-4 right-0 flex h-10 w-10 items-center justify-center text-[#6E6175] hover:text-[#44354B] disabled:opacity-40"><Icon name="close" className="h-4 w-4" /></button>
   </li>;

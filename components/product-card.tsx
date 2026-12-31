@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useId } from "react";
 import { useAuth } from "./auth-provider";
 import { useWishlist } from "./wishlist-provider";
 import {
@@ -12,16 +11,15 @@ import {
   type Product,
 } from "@/lib/products";
 import Icon from "./icon";
+import AddToCartButton from "./add-to-cart-button";
 
 export default function ProductCard({ product }: { product: Product }) {
   const pricing = getProductPrice(product);
   const router = useRouter();
   const { session, initialized } = useAuth();
   const wishlist = useWishlist();
-  const errorId = useId();
   const saved = wishlist.productIds.has(product.id);
   const pending = wishlist.pendingIds.has(product.id);
-  const error = wishlist.errors[product.id];
 
   return (
     <article className="group min-w-0">
@@ -44,7 +42,6 @@ export default function ProductCard({ product }: { product: Product }) {
           aria-label={saved ? `${product.name} is in your wishlist` : pending ? `Saving ${product.name} to wishlist` : `Add ${product.name} to wishlist`}
           aria-pressed={saved}
           aria-busy={pending}
-          aria-describedby={error ? errorId : undefined}
           disabled={!initialized || wishlist.loading || pending}
           onClick={() => {
             if (!session) { router.push("/login"); return; }
@@ -70,15 +67,8 @@ export default function ProductCard({ product }: { product: Product }) {
               : "Unavailable"}
           </p>
         </div>
-        <button
-          type="button"
-          aria-label={`Add ${product.name} to bag`}
-          className="flex h-11 w-11 shrink-0 items-center justify-center text-[#44354B] hover:opacity-60"
-        >
-          <Icon name="plus" className="h-6 w-6" />
-        </button>
+        <AddToCartButton product={product} />
       </div>
-      {error && <p id={errorId} role="alert" className="mt-2 text-xs leading-5 text-[#8B382E]">{error}</p>}
     </article>
   );
 }

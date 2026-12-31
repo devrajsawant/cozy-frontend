@@ -3,6 +3,7 @@ import AuthProvider from "@/components/auth-provider";
 import WishlistProvider from "@/components/wishlist-provider";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
+import AppToaster from "@/components/app-toaster";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({
             <Footer />
           </WishlistProvider>
         </AuthProvider>
+        <AppToaster />
       </body>
     </html>
   );

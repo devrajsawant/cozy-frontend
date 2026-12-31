@@ -37,7 +37,7 @@ export default function Navbar() {
             ? <AccountMenu key={`${pathname}:${session.user.id}`} onNavigate={() => setMenuOpen(false)} />
             : <Link href="/login" onClick={() => setMenuOpen(false)} className="nav-type hidden py-3 sm:block">Log in</Link>)}
           <button type="button" aria-label="Wishlist" aria-haspopup="dialog" aria-expanded={wishlistOpen} aria-controls="wishlist-drawer" onClick={() => { setMenuOpen(false); setWishlistOpen(true); }} className="p-2"><Icon name="heart" className="h-5 w-5" /></button>
-          <button type="button" aria-label="Shopping bag" className="p-2"><Icon name="bag" className="h-5 w-5" /></button>
+          <Link href="/cart" aria-label="Shopping bag" onClick={() => setMenuOpen(false)} className="p-2"><Icon name="bag" className="h-5 w-5" /></Link>
           <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} className="p-2 md:hidden"><Icon name={menuOpen ? "close" : "menu"} /></button>
         </div>
       </div>
