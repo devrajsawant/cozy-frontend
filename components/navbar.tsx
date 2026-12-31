@@ -2,122 +2,47 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useAuth } from "./auth-provider";
-import { useState } from "react";
 import Icon from "./icon";
+import AccountMenu from "./account-menu";
 
 export default function Navbar() {
   const { session, initialized } = useAuth();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const home = pathname === "/";
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const links = [{ href: "/", label: "Home" }, { href: "/shop", label: "Shop" }, { href: "/#best-sellers", label: "Best sellers" }];
 
   return (
-    <header className="bg-[#F8F5EF]">
-      <div className="flex min-h-9 items-center justify-center gap-2 bg-[#514238] text-[#F8F5EF] px-4 py-2 text-center text-[11px] tracking-[0.13em] sm:text-xs">
-        <Icon name="truck" className="h-4 w-4 shrink-0" />
-        FREE SHIPPING ON ORDERS ₹75+
-      </div>
-      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-12">
-        <a
-          href="/"
-          aria-label="Cozy home"
-          className="font-serif text-5xl tracking-[-0.07em]"
-        >
-          cozy<span className="text-[#514238]">.</span>
-        </a>
-        <div className="flex items-center gap-5 sm:gap-8">
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-8 text-sm md:flex"
-          >
-            <a
-              href="/"
-              aria-current={pathname === "/" ? "page" : undefined}
-              className={
-                pathname === "/"
-                  ? "underline decoration-[#514238] underline-offset-8"
-                  : "hover:underline"
-              }
-            >
-              Home
-            </a>
-            <a
-              href="/shop"
-              aria-current={pathname === "/shop" ? "page" : undefined}
-              className={
-                pathname === "/shop"
-                  ? "underline decoration-[#514238] underline-offset-8"
-                  : "hover:underline"
-              }
-            >
-              Shop
-            </a>
-            <a href="/#best-sellers" className="hover:text-[#514238]">
-              Best sellers
-            </a>
-          </nav>
-          <div className="flex items-center gap-2 border-l border-[#B5A18D] pl-3 sm:gap-4 sm:pl-7">
-            <button
-              type="button"
-              aria-label="Wishlist"
-              className="p-2 hover:bg-[#D9CCBD] active:bg-[#BDAA96]"
-            >
-              <Icon name="heart" className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Shopping bag"
-              className="p-2 hover:bg-[#D9CCBD] active:bg-[#BDAA96]"
-            >
-              <Icon name="bag" className="h-5 w-5" />
-            </button>
-            {initialized && (
-              <Link
-                href="/login"
-                className="hidden border border-[#514238] bg-[#514238] px-6 py-2.5 text-xs text-[#F8F5EF] hover:bg-[#6B594C] sm:block"
-              >
-                {session ? "My account" : "Log in"}
-              </Link>
-            )}
-            <button
-              type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="p-2 md:hidden"
-            >
-              <Icon name={menuOpen ? "close" : "menu"} />
-            </button>
-          </div>
+    <header className={`cozy-nav ${home ? "cozy-nav-home" : "cozy-nav-inner"} ${!home || scrolled || menuOpen ? "cozy-nav-solid" : ""}`}>
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-14">
+        <Link href="/" aria-label="Cozy home" onClick={() => setMenuOpen(false)} className="cozy-wordmark">cozy.</Link>
+        <nav aria-label="Main navigation" className="nav-type hidden items-center gap-10 md:flex">
+          {links.map((link) => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="hover:opacity-60">{link.label}</Link>)}
+        </nav>
+        <div className="flex min-w-0 items-center gap-1 sm:gap-6">
+          {initialized && (session
+            ? <AccountMenu key={`${pathname}:${session.user.id}`} onNavigate={() => setMenuOpen(false)} />
+            : <Link href="/login" onClick={() => setMenuOpen(false)} className="nav-type hidden py-3 sm:block">Log in</Link>)}
+          <button type="button" aria-label="Wishlist" className="p-2"><Icon name="heart" className="h-5 w-5" /></button>
+          <button type="button" aria-label="Shopping bag" className="p-2"><Icon name="bag" className="h-5 w-5" /></button>
+          <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} className="p-2 md:hidden"><Icon name={menuOpen ? "close" : "menu"} /></button>
         </div>
       </div>
-      {menuOpen && (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile navigation"
-          className="flex flex-col gap-5 border-t border-[#B5A18D] px-6 py-6 text-sm md:hidden"
-        >
-          <a href="/" onClick={() => setMenuOpen(false)}>
-            Home
-          </a>
-          <a href="/shop" onClick={() => setMenuOpen(false)}>
-            Shop
-          </a>
-          <a href="/#best-sellers" onClick={() => setMenuOpen(false)}>
-            Best sellers
-          </a>
-          {initialized && (
-            <Link
-              href="/login"
-              onClick={() => setMenuOpen(false)}
-              className="sm:hidden"
-            >
-              {session ? "My account" : "Log in"}
-            </Link>
-          )}
-        </nav>
-      )}
+      {menuOpen && <nav id="mobile-menu" aria-label="Mobile navigation" className="nav-type flex flex-col gap-6 border-t border-black/10 bg-white px-6 py-7 md:hidden">
+        {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</Link>)}
+        {initialized && !session && <Link href="/login" onClick={() => setMenuOpen(false)} className="sm:hidden">Log in</Link>}
+      </nav>}
     </header>
   );
 }

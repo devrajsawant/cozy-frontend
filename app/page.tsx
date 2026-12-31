@@ -12,7 +12,7 @@ export default function Home() {
   const { products, loading, error } = useProducts();
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="bg-[#EEEAF2]">
       <HeroSection />
       <Categories />
       <BestSellers products={products} loading={loading} error={error} />

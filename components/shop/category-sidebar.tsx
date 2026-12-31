@@ -34,7 +34,7 @@ export default function CategorySidebar({
   return (
     <aside
       aria-label="Filter products"
-      className="self-start border border-[#C9B8A7] bg-[#E9E0D5]/50 lg:sticky lg:top-6 lg:border-0 lg:bg-transparent"
+      className="self-start border border-[#D0CADF] bg-[#EEEAF2]/50 lg:sticky lg:top-6 lg:border-0 lg:bg-transparent"
     >
       <button
         type="button"
@@ -73,7 +73,7 @@ export default function CategorySidebar({
                   onSelect(category.slug);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-3 px-3 py-3.5 text-left text-sm ${active ? "bg-[#514238] text-[#F8F5EF]" : "text-[#6B594C] hover:bg-[#E9E0D5]"}`}
+                className={`flex w-full items-center justify-between gap-3 px-3 py-3.5 text-left text-sm ${active ? "bg-[#44354B] text-[#FCFAFC]" : "text-[#6E6175] hover:bg-[#EEEAF2]"}`}
               >
                 <span>{category.name}</span>
                 {productsReady && <span className="text-xs">{count}</span>}
@@ -82,12 +82,12 @@ export default function CategorySidebar({
           })}
         </div>
         {loading && (
-          <p role="status" className="mt-4 text-xs leading-6 text-[#6B594C]">
+          <p role="status" className="mt-4 text-xs leading-6 text-[#6E6175]">
             Loading categories…
           </p>
         )}
         {error && (
-          <p role="alert" className="mt-4 text-xs leading-6 text-[#6B594C]">
+          <p role="alert" className="mt-4 text-xs leading-6 text-[#6E6175]">
             Categories couldn’t load. You can still browse all products.
           </p>
         )}
@@ -100,14 +100,14 @@ export default function CategorySidebar({
             Clear category
           </button>
         )}
-        <div className="mt-10 hidden border-t border-[#C9B8A7] pt-7 lg:block">
-          <Icon name="leaf" className="mb-4 h-7 w-7 text-[#8D7865]" />
+        <div className="mt-10 hidden border-t border-[#D0CADF] pt-7 lg:block">
+          <Icon name="leaf" className="mb-4 h-7 w-7 text-[#88758E]" />
           <p className="font-serif text-2xl">
             Less rush.
             <br />
             More ritual.
           </p>
-          <p className="mt-3 text-xs leading-6 text-[#6B594C]">
+          <p className="mt-3 text-xs leading-6 text-[#6E6175]">
             A little care makes all the difference.
           </p>
         </div>

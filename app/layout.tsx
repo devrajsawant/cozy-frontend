@@ -17,10 +17,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth motion-reduce:scroll-auto">
-      <body className="bg-[#F8F5EF] font-sans text-[#514238] antialiased selection:bg-[#C9B8A7] selection:text-[#514238] [&_button]:cursor-pointer [&_a]:transition-colors [&_button]:transition-colors [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-[#514238]">
+      <body className="bg-[#EEEAF2] font-sans text-[#6E6175] antialiased selection:bg-[#D0CADF] selection:text-[#44354B] [&_button]:cursor-pointer [&_a]:transition-colors [&_button]:transition-colors [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-[#44354B]">
         <a
           href="#main-content"
-          className="sr-only z-50 bg-[#F8F5EF] p-4 focus:not-sr-only focus:fixed"
+          className="sr-only z-50 bg-[#EEEAF2] p-4 focus:not-sr-only focus:fixed"
         >
           Skip to content
         </a>

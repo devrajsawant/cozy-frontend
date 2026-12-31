@@ -10,9 +10,9 @@ import Icon from "./icon";
 type Mode = "login" | "register";
 
 const inputClass =
-  "w-full border border-[#C9B8A7] bg-transparent px-4 py-3 text-base text-[#514238] placeholder:text-[#8D7865] focus:border-[#514238]";
+  "w-full border border-[#D0CADF] bg-transparent px-4 py-3 text-base text-[#44354B] placeholder:text-[#88758E] focus:border-[#44354B]";
 const buttonClass =
-  "w-full bg-[#514238] px-6 py-3.5 text-xs tracking-[0.14em] text-[#F8F5EF] hover:bg-[#6B594C] disabled:cursor-wait disabled:opacity-60";
+  "w-full bg-[#44354B] px-6 py-3.5 text-xs tracking-[0.14em] text-[#FCFAFC] hover:bg-[#6E6175] disabled:cursor-wait disabled:opacity-60";
 
 export default function AuthPanel() {
   const { session, initialized, signIn, signOut } = useAuth();
@@ -103,8 +103,8 @@ export default function AuthPanel() {
 
   if (session) {
     return (
-      <section className="mx-auto max-w-2xl bg-[#F8F5EF] px-6 py-16 text-center sm:px-12">
-        <p className="mb-4 text-xs tracking-[0.2em] text-[#6B594C]">
+      <section className="mx-auto max-w-2xl bg-[#EEEAF2] px-6 py-16 text-center sm:px-12">
+        <p className="mb-4 text-xs tracking-[0.2em] text-[#6E6175]">
           MAKE YOURSELF AT HOME
         </p>
         <h1 className="font-serif text-4xl">
@@ -115,13 +115,13 @@ export default function AuthPanel() {
         </p>
         {(!session.user.email_verified ||
           session.user.status === "pending_verification") && (
-          <p className="mt-3 text-sm leading-6 text-[#6B594C]">
+          <p className="mt-3 text-sm leading-6 text-[#6E6175]">
             Your account is pending email verification.
           </p>
         )}
         <Link
           href="/"
-          className="mt-8 inline-block bg-[#514238] px-8 py-4 text-xs tracking-widest text-[#F8F5EF] hover:bg-[#6B594C]"
+          className="mt-8 inline-block bg-[#44354B] px-8 py-4 text-xs tracking-widest text-[#FCFAFC] hover:bg-[#6E6175]"
         >
           CONTINUE EXPLORING
         </Link>
@@ -147,9 +147,9 @@ export default function AuthPanel() {
   return (
     <section
       aria-label="Customer account"
-      className="relative mx-auto max-w-6xl overflow-hidden bg-[#F8F5EF]"
+      className="relative mx-auto max-w-6xl overflow-hidden bg-[#EEEAF2]"
     >
-      <div className="grid grid-cols-2 border-b border-[#C9B8A7] md:hidden">
+      <div className="grid grid-cols-2 border-b border-[#D0CADF] md:hidden">
         {(["login", "register"] as const).map((item) => (
           <button
             key={item}
@@ -157,7 +157,7 @@ export default function AuthPanel() {
             onClick={() => changeMode(item)}
             disabled={pending}
             aria-pressed={mode === item}
-            className={`px-4 py-4 text-sm ${mode === item ? "bg-[#514238] text-[#F8F5EF]" : "bg-[#E9E0D5]"}`}
+            className={`px-4 py-4 text-sm ${mode === item ? "bg-[#44354B] text-[#FCFAFC]" : "bg-[#EEEAF2]"}`}
           >
             {item === "login" ? "Log in" : "Register"}
           </button>
@@ -169,13 +169,13 @@ export default function AuthPanel() {
           aria-hidden={mode !== "login"}
           className={`${mode === "login" ? "flex" : "hidden md:flex"} flex-col justify-center px-6 py-12 sm:px-12 lg:px-16`}
         >
-          <p className="mb-4 text-xs tracking-[0.2em] text-[#6B594C]">
+          <p className="mb-4 text-xs tracking-[0.2em] text-[#6E6175]">
             WELCOME BACK
           </p>
-          <h1 className="font-serif text-4xl tracking-tight">
+          <h1 className="font-serif text-4xl">
             Your rituals await.
           </h1>
-          <p className="mt-4 text-sm leading-6 text-[#6B594C]">
+          <p className="mt-4 text-sm leading-6 text-[#6E6175]">
             Log in and pick up where you left off.
           </p>
           <form
@@ -186,7 +186,7 @@ export default function AuthPanel() {
             {mode === "login" && notice && (
               <p
                 role="status"
-                className="border border-[#C9B8A7] bg-[#E9E0D5] p-3 text-sm leading-6"
+                className="border border-[#D0CADF] bg-[#EEEAF2] p-3 text-sm leading-6"
               >
                 {notice}
               </p>
@@ -220,7 +220,7 @@ export default function AuthPanel() {
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-controls="login-password"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#6B594C] hover:text-[#514238]"
+                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#6E6175] hover:text-[#44354B]"
                 >
                   <Icon
                     name={showPassword ? "eyeOff" : "eye"}
@@ -238,13 +238,13 @@ export default function AuthPanel() {
               {pending && mode === "login" ? "SIGNING IN…" : "LOG IN"}
             </button>
           </form>
-          <p className="mt-6 text-center text-sm text-[#6B594C]">
+          <p className="mt-6 text-center text-sm text-[#6E6175]">
             New to Cozy?{" "}
             <button
               type="button"
               disabled={pending}
               onClick={() => changeMode("register")}
-              className="font-medium underline underline-offset-4"
+              className="underline underline-offset-4"
             >
               Create an account
             </button>
@@ -255,13 +255,13 @@ export default function AuthPanel() {
           aria-hidden={mode !== "register"}
           className={`${mode === "register" ? "flex" : "hidden md:flex"} flex-col justify-center px-6 py-12 sm:px-12 lg:px-16`}
         >
-          <p className="mb-4 text-xs tracking-[0.2em] text-[#6B594C]">
+          <p className="mb-4 text-xs tracking-[0.2em] text-[#6E6175]">
             A LITTLE MORE YOU
           </p>
-          <h2 className="font-serif text-4xl tracking-tight">
+          <h2 className="font-serif text-4xl">
             Make yourself at home.
           </h2>
-          <p className="mt-4 text-sm leading-6 text-[#6B594C]">
+          <p className="mt-4 text-sm leading-6 text-[#6E6175]">
             Create your account. Find your everyday favorites.
           </p>
           <form
@@ -327,7 +327,7 @@ export default function AuthPanel() {
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-controls="register-password"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#6B594C] hover:text-[#514238]"
+                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#6E6175] hover:text-[#44354B]"
                 >
                   <Icon
                     name={showPassword ? "eyeOff" : "eye"}
@@ -347,13 +347,13 @@ export default function AuthPanel() {
                 : "CREATE ACCOUNT"}
             </button>
           </form>
-          <p className="mt-6 text-center text-sm text-[#6B594C]">
+          <p className="mt-6 text-center text-sm text-[#6E6175]">
             Already feel at home?{" "}
             <button
               type="button"
               disabled={pending}
               onClick={() => changeMode("login")}
-              className="font-medium underline underline-offset-4"
+              className="underline underline-offset-4"
             >
               Log in
             </button>
@@ -361,7 +361,7 @@ export default function AuthPanel() {
         </div>
       </div>
       <div
-        className={`absolute inset-y-0 right-0 z-10 hidden w-1/2 overflow-hidden bg-[#C9B8A7] transition-transform duration-700 ease-in-out motion-reduce:transition-none md:block ${mode === "register" ? "-translate-x-full" : "translate-x-0"}`}
+        className={`absolute inset-y-0 right-0 z-10 hidden w-1/2 overflow-hidden bg-[#D0CADF] transition-transform duration-700 ease-in-out motion-reduce:transition-none md:block ${mode === "register" ? "-translate-x-full" : "translate-x-0"}`}
       >
         <Image
           src="/images/hero-placeholder.svg"
@@ -371,17 +371,17 @@ export default function AuthPanel() {
           priority
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-[#514238] via-[#514238]/25 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 px-10 py-14 text-center text-[#F8F5EF] lg:px-16">
+        <div className="absolute inset-0 bg-linear-to-t from-[#44354B] via-[#44354B]/25 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 px-10 py-14 text-center text-[#FCFAFC] lg:px-16">
           <p className="mb-4 text-xs tracking-[0.2em]">
             SIMPLE RITUALS. EVERYDAY COMFORT.
           </p>
-          <h2 className="font-serif text-4xl leading-tight">
+          <h2 className="font-serif text-4xl leading-tight text-[#FCFAFC]">
             {mode === "login"
               ? "A little care starts here."
               : "Good to have you back."}
           </h2>
-          <p className="mx-auto mt-5 max-w-xs text-sm leading-7 text-[#E9E0D5]">
+          <p className="mx-auto mt-5 max-w-xs text-sm leading-7 text-[#EEEAF2]">
             {mode === "login"
               ? "A space for your favorites, your rituals, and the little things that feel like you."
               : "Your everyday favorites are waiting. Come on in and make yourself at home."}
@@ -390,7 +390,7 @@ export default function AuthPanel() {
             type="button"
             disabled={pending}
             onClick={() => changeMode(mode === "login" ? "register" : "login")}
-            className="mt-7 border border-[#F8F5EF] px-10 py-3.5 text-xs tracking-widest hover:bg-[#F8F5EF] hover:text-[#514238] disabled:opacity-60"
+            className="mt-7 border border-[#FCFAFC] px-10 py-3.5 text-xs tracking-widest hover:bg-[#EEEAF2] hover:text-[#44354B] disabled:opacity-60"
           >
             {mode === "login" ? "REGISTER" : "LOG IN"}
           </button>

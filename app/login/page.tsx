@@ -10,10 +10,10 @@ export default function LoginPage() {
   return (
     <main
       id="main-content"
-      className="bg-[#E9E0D5] px-4 py-10 sm:px-8 lg:py-16"
+      className="bg-[#EEEAF2] px-4 py-10 sm:px-8 lg:py-16"
     >
       <div className="mx-auto mb-8 max-w-6xl text-center">
-        <p className="text-xs tracking-[0.22em] text-[#6B594C]">
+        <p className="text-xs tracking-[0.22em] text-[#6E6175]">
           YOUR LITTLE CORNER OF COZY
         </p>
       </div>

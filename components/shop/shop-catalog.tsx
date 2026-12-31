@@ -73,7 +73,7 @@ export default function ShopCatalog() {
       >
         <div
           ref={results}
-          className="mb-8 flex scroll-mt-6 flex-col justify-between gap-5 border-b border-[#C9B8A7] pb-6 sm:flex-row sm:items-center"
+          className="mb-8 flex scroll-mt-6 flex-col justify-between gap-5 border-b border-[#D0CADF] pb-6 sm:flex-row sm:items-center"
         >
           <div>
             <h2 className="font-serif text-2xl">
@@ -82,7 +82,7 @@ export default function ShopCatalog() {
                 : "All essentials"}
             </h2>
             {!loading && !error && (
-              <p role="status" className="mt-2 text-xs text-[#6B594C]">
+              <p role="status" className="mt-2 text-xs text-[#6E6175]">
                 {filteredProducts.length
                   ? `Showing ${pagination.start}–${pagination.end} of ${filteredProducts.length} products`
                   : "0 products"}
@@ -92,7 +92,7 @@ export default function ShopCatalog() {
           <div className="flex items-center gap-3">
             <label
               htmlFor="shop-sort"
-              className="shrink-0 text-xs text-[#6B594C]"
+              className="shrink-0 text-xs text-[#6E6175]"
             >
               Sort by
             </label>
@@ -101,7 +101,7 @@ export default function ShopCatalog() {
                 id="shop-sort"
                 value={sort}
                 onChange={(event) => updateQuery("sort", event.target.value)}
-                className="w-full appearance-none border border-[#C9B8A7] bg-[#F8F5EF] py-3 pr-10 pl-4 text-sm sm:w-48"
+                className="w-full appearance-none border border-[#D0CADF] bg-[#EEEAF2] py-3 pr-10 pl-4 text-sm sm:w-48"
               >
                 {sortOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -118,7 +118,7 @@ export default function ShopCatalog() {
         </div>
         {loading ? (
           <div role="status">
-            <p className="mb-5 text-sm text-[#6B594C]">
+            <p className="mb-5 text-sm text-[#6E6175]">
               Finding your everyday favorites…
             </p>
             <div
@@ -128,29 +128,29 @@ export default function ShopCatalog() {
               {Array.from({ length: 6 }, (_, index) => (
                 <div
                   key={index}
-                  className="aspect-[3/4] animate-pulse bg-[#E9E0D5] motion-reduce:animate-none"
+                  className="aspect-[3/4] animate-pulse bg-[#EEEAF2] motion-reduce:animate-none"
                 />
               ))}
             </div>
           </div>
         ) : error ? (
-          <div role="alert" className="bg-[#E9E0D5] px-6 py-14 text-center">
+          <div role="alert" className="bg-[#EEEAF2] px-6 py-14 text-center">
             <h3 className="font-serif text-2xl">A little pause.</h3>
-            <p className="mt-3 text-sm leading-6 text-[#6B594C]">
+            <p className="mt-3 text-sm leading-6 text-[#6E6175]">
               We couldn’t load the collection. Please try again.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 border border-[#514238] px-6 py-3 text-xs hover:bg-[#C9B8A7]"
+              className="mt-6 border border-[#44354B] px-6 py-3 text-xs hover:bg-[#D0CADF]"
             >
               TRY AGAIN
             </button>
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="bg-[#E9E0D5] px-6 py-14 text-center">
+          <div className="bg-[#EEEAF2] px-6 py-14 text-center">
             <h3 className="font-serif text-2xl">Nothing here just yet.</h3>
-            <p className="mt-3 text-sm leading-6 text-[#6B594C]">
+            <p className="mt-3 text-sm leading-6 text-[#6E6175]">
               {category
                 ? "Try another category or explore all our essentials."
                 : "New favorites are on their way. Check back soon."}
@@ -159,7 +159,7 @@ export default function ShopCatalog() {
               <button
                 type="button"
                 onClick={() => updateQuery("category", "")}
-                className="mt-6 border border-[#514238] px-6 py-3 text-xs hover:bg-[#C9B8A7]"
+                className="mt-6 border border-[#44354B] px-6 py-3 text-xs hover:bg-[#D0CADF]"
               >
                 VIEW ALL ESSENTIALS
               </button>

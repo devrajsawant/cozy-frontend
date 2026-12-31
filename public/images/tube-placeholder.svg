@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 300 400" fill="none">
-  <rect width="300" height="400" fill="#E9E0D5"/>
-  <path d="M0 322H300" stroke="#D9CCBD"/>
-  <ellipse cx="154" cy="306" rx="70" ry="8" fill="#D9CCBD" opacity=".45"/>
-  <path d="M105 120h90l-10 156h-70Z" fill="#D9CCBD" stroke="#B5A18D"/>
-  <path d="M106 127h88M110 132h80" stroke="#C9B8A7"/>
-  <rect x="115" y="276" width="70" height="23" fill="#B5A18D" stroke="#B5A18D"/>
-  <path d="m113 141 7 122" stroke="#E9E0D5" stroke-width="3"/>
-  <text x="150" y="219" text-anchor="middle" fill="#6B594C" font-family="Georgia,serif" font-size="21" letter-spacing="-1">cozy.</text>
-  <text x="150" y="235" text-anchor="middle" fill="#6B594C" font-family="Arial,sans-serif" font-size="5" letter-spacing="1.4">EVERYDAY CARE</text>
-  <text x="150" y="366" text-anchor="middle" fill="#8D7865" font-family="Arial,sans-serif" font-size="6" letter-spacing="2">PRODUCT IMAGE PLACEHOLDER</text>
+  <rect width="300" height="400" fill="#EEEAF2"/>
+  <path d="M0 322H300" stroke="#DED9E9"/>
+  <ellipse cx="154" cy="306" rx="70" ry="8" fill="#DED9E9" opacity=".45"/>
+  <path d="M105 120h90l-10 156h-70Z" fill="#DED9E9" stroke="#CFC4D2"/>
+  <path d="M106 127h88M110 132h80" stroke="#D0CADF"/>
+  <rect x="115" y="276" width="70" height="23" fill="#CFC4D2" stroke="#CFC4D2"/>
+  <path d="m113 141 7 122" stroke="#EEEAF2" stroke-width="3"/>
+  <text x="150" y="219" text-anchor="middle" fill="#6E6175" font-family="Georgia,serif" font-size="21" letter-spacing="-1">cozy.</text>
+  <text x="150" y="235" text-anchor="middle" fill="#6E6175" font-family="Arial,sans-serif" font-size="5" letter-spacing="1.4">EVERYDAY CARE</text>
+  <text x="150" y="366" text-anchor="middle" fill="#88758E" font-family="Arial,sans-serif" font-size="6" letter-spacing="2">PRODUCT IMAGE PLACEHOLDER</text>
 </svg>
