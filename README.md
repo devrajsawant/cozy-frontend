@@ -44,10 +44,10 @@ The existing `NEXT_PUBLIC_API_BASE_URL` is the API root. The frontend appends:
 | Login (existing path) | POST | `auth/v1/customer/login` | `{ success: true, data: { accessToken, user } }` |
 | Register (existing path) | POST | `auth/v1/customer/register` | Existing `{ success: true, ... }` response |
 | Refresh | POST | `auth/v1/refresh` | `{ success: true, data: { accessToken } }` |
-| Current customer | GET | `auth/v1/me` | `{ success: true, data: { user } }` |
+| Current customer | GET | `auth/v1/me` | `{ success: true, data: { id, first_name, last_name, email, role, status, email_verified } }` |
 | Logout | POST | `auth/v1/logout` | No response body required |
 
-**Contract confirmation required:** the login payload and refresh suffix were supplied, but no refresh/profile response examples or existing `/me` implementation were available. The refresh envelope, profile path/method, and `data.user` mapping above are explicit integration assumptions. Confirm them against the backend; adjust `authBase`, `readAccessToken`, or the profile mapping in `lib/auth.ts` if needed. Unexpected payloads fail validation rather than restoring an invalid session. Customer fields match the supplied login example (`id`, `first_name`, `last_name`, `email`, `role`, `status`, `email_verified`).
+**Response contracts:** confirmed against the local backend auth controller. Login returns the customer in `data.user`; `/me` returns the customer directly in `data`. Refresh returns `data.accessToken`. Keep these mappings separate when restoring a session.
 
 The access token and customer exist only in module memory, exposed to React by the existing `AuthProvider`. There are no token writes to localStorage/sessionStorage. Startup deletes the old `cozy.customer-session` storage entry without restoring it. JavaScript never reads or stores the HttpOnly refresh token.
 
@@ -67,4 +67,4 @@ The signed-in account view on `/login` provides a logout button through `AuthPro
 
 ### Verification
 
-Run `node tests/auth.test.mjs` for isolated transport/state tests using mocked backend responses and the installed TypeScript compiler (no added dependencies). Run `npx --no-install tsc --noEmit`, `npm run lint`, and `npm run build` for project checks. Live cookie/CORS behavior and the unconfirmed response contracts still need verification against the backend.
+Run `node --test tests/auth.test.cjs` for isolated transport/state tests using mocked backend responses and the installed TypeScript compiler (no added dependencies). Run `npx --no-install tsc --noEmit`, `npm run lint`, and `npm run build` for project checks. Live cookie/CORS behavior still needs browser verification against the deployed backend.

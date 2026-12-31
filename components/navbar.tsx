@@ -6,11 +6,13 @@ import { useEffect, useState } from "react";
 import { useAuth } from "./auth-provider";
 import Icon from "./icon";
 import AccountMenu from "./account-menu";
+import WishlistDrawer from "./wishlist-drawer";
 
 export default function Navbar() {
   const { session, initialized } = useAuth();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const home = pathname === "/";
 
@@ -34,7 +36,7 @@ export default function Navbar() {
           {initialized && (session
             ? <AccountMenu key={`${pathname}:${session.user.id}`} onNavigate={() => setMenuOpen(false)} />
             : <Link href="/login" onClick={() => setMenuOpen(false)} className="nav-type hidden py-3 sm:block">Log in</Link>)}
-          <button type="button" aria-label="Wishlist" className="p-2"><Icon name="heart" className="h-5 w-5" /></button>
+          <button type="button" aria-label="Wishlist" aria-haspopup="dialog" aria-expanded={wishlistOpen} aria-controls="wishlist-drawer" onClick={() => { setMenuOpen(false); setWishlistOpen(true); }} className="p-2"><Icon name="heart" className="h-5 w-5" /></button>
           <button type="button" aria-label="Shopping bag" className="p-2"><Icon name="bag" className="h-5 w-5" /></button>
           <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} className="p-2 md:hidden"><Icon name={menuOpen ? "close" : "menu"} /></button>
         </div>
@@ -43,6 +45,7 @@ export default function Navbar() {
         {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</Link>)}
         {initialized && !session && <Link href="/login" onClick={() => setMenuOpen(false)} className="sm:hidden">Log in</Link>}
       </nav>}
+      <WishlistDrawer key={`${pathname}:${session?.user.id ?? "guest"}`} open={wishlistOpen} onClose={() => setWishlistOpen(false)} />
     </header>
   );
 }

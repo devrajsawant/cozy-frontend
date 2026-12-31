@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AuthProvider from "@/components/auth-provider";
+import WishlistProvider from "@/components/wishlist-provider";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import "./globals.css";
@@ -25,9 +26,11 @@ export default function RootLayout({
           Skip to content
         </a>
         <AuthProvider>
-          <Navbar />
-          {children}
-          <Footer />
+          <WishlistProvider>
+            <Navbar />
+            {children}
+            <Footer />
+          </WishlistProvider>
         </AuthProvider>
       </body>
     </html>

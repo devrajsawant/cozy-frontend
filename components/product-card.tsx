@@ -1,4 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useId } from "react";
+import { useAuth } from "./auth-provider";
+import { useWishlist } from "./wishlist-provider";
 import {
   formatPrice,
   getProductPrice,
@@ -9,6 +15,13 @@ import Icon from "./icon";
 
 export default function ProductCard({ product }: { product: Product }) {
   const pricing = getProductPrice(product);
+  const router = useRouter();
+  const { session, initialized } = useAuth();
+  const wishlist = useWishlist();
+  const errorId = useId();
+  const saved = wishlist.productIds.has(product.id);
+  const pending = wishlist.pendingIds.has(product.id);
+  const error = wishlist.errors[product.id];
 
   return (
     <article className="group min-w-0">
@@ -28,10 +41,18 @@ export default function ProductCard({ product }: { product: Product }) {
         </a>
         <button
           type="button"
-          aria-label={`Add ${product.name} to wishlist`}
-          className="absolute top-2 right-2 p-2 text-[#44354B] hover:opacity-60"
+          aria-label={saved ? `${product.name} is in your wishlist` : pending ? `Saving ${product.name} to wishlist` : `Add ${product.name} to wishlist`}
+          aria-pressed={saved}
+          aria-busy={pending}
+          aria-describedby={error ? errorId : undefined}
+          disabled={!initialized || wishlist.loading || pending}
+          onClick={() => {
+            if (!session) { router.push("/login"); return; }
+            if (!saved) void wishlist.add?.(product.id);
+          }}
+          className="absolute top-2 right-2 p-2 text-[#44354B] hover:opacity-60 disabled:cursor-wait disabled:opacity-50"
         >
-          <Icon name="heart" className="h-5 w-5" />
+          <Icon name="heart" fill={saved ? "currentColor" : "none"} className="h-5 w-5" />
         </button>
       </div>
       <div className="flex items-end justify-between gap-3 pt-3">
@@ -57,6 +78,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <Icon name="plus" className="h-6 w-6" />
         </button>
       </div>
+      {error && <p id={errorId} role="alert" className="mt-2 text-xs leading-5 text-[#8B382E]">{error}</p>}
     </article>
   );
 }

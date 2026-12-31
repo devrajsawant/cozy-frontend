@@ -53,3 +53,17 @@
 }
 
 .product-name { font-family: Georgia, serif; }
+
+.wishlist-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 520px); max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; padding: 0; background: #EEEAF2; color: #44354b; box-shadow: -20px 0 80px #44354b18; }
+.wishlist-drawer::backdrop { background: #22182955; }
+.wishlist-drawer[open].drawer-enter { animation: wishlist-in .3s cubic-bezier(.22,1,.36,1) both; }
+.wishlist-drawer[open].drawer-exit { animation: wishlist-out .3s cubic-bezier(.4,0,1,1) both; }
+.wishlist-drawer[open].drawer-enter::backdrop { animation: wishlist-fade-in .3s both; }
+.wishlist-drawer[open].drawer-exit::backdrop { animation: wishlist-fade-out .3s both; }
+@keyframes wishlist-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes wishlist-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes wishlist-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wishlist-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-drawer[open], .wishlist-drawer[open]::backdrop { animation: none; }
+}

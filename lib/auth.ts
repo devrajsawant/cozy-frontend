@@ -117,7 +117,7 @@ function readCustomer(user: Customer | undefined): Customer {
     typeof user.email !== "string" || typeof user.role !== "string" ||
     typeof user.status !== "string" || typeof user.email_verified !== "boolean"
   ) {
-    throw new Error("Invalid profile response: expected data.user with customer fields.");
+    throw new Error("Invalid customer response: expected customer fields.");
   }
   return user;
 }
@@ -147,9 +147,9 @@ export function initializeAuthentication(): Promise<void> {
   initializationPromise = (async () => {
     try {
       const token = await refreshAccessToken();
-      // Backend contract to confirm: GET auth/v1/me -> { success: true, data: { user } }.
+      // The profile endpoint returns the customer directly in data (unlike login).
       const result = await readResult(await send(`${authBase}/me`, { method: "GET" }, token));
-      const user = readCustomer(result.data?.user);
+      const user = readCustomer(result.data);
       if (generation === startedGeneration) publish({ accessToken: token, user }, true);
     } catch {
       if (generation === startedGeneration) clearAuthentication(false);
